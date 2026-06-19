@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cherchons l'Argent | IA Financière &amp; Coach de Vie</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #f0f4f8, #e6ede8);
+            color: #0a1e2f;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E3C2C, #2B6E4A, #D4AF37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c5a3e;
+            margin-bottom: 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #2c4b3c;
+            font-weight: 500;
+        }
+
+        .hero-sub {
+            max-width: 680px;
+            margin: 0.8rem auto 0;
+            color: #2d3e3a;
+        }
+
+        /* Formulaire */
+        .form-card {
+            background: rgba(255, 255, 248, 0.96);
+            border-radius: 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.3);
+            max-width: 780px;
+            margin: 0 auto 2rem auto;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1b4d2e;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        label .opt {
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            border: 1.5px solid #e2e8f0;
+            background: white;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        textarea {
+            border-radius: 14px;
+            resize: vertical;
+            min-height: 72px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(95deg, #0f2b21, #226644);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 0.5rem;
+        }
+
+        button[type="submit"]:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #1a4332, #2f8560);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Résultat */
+        .result-card {
+            background: #0a1e2f;
+            border-radius: 2rem;
+            color: #f0f3f5;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.4);
+            border-left: 6px solid #d4af37;
+        }
+
+        .result-card h3 {
+            font-size: 1.8rem;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            color: #f5d98f;
+        }
+
+        .ia-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .ia-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 3px solid #d4af37;
+        }
+
+        .ia-section-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #d4af37;
+            margin-bottom: 0.7rem;
+        }
+
+        .ia-section-body {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #e8edf0;
+        }
+
+        .ia-section-body strong {
+            color: #f5d98f;
+        }
+
+        .action-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+            color: #e0e7ec;
+        }
+
+        .action-item .step-num {
+            background: #d4af37;
+            color: #0a1e2f;
+            font-weight: 800;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(43, 110, 74, 0.2));
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #f5d98f;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-top: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            flex-direction: column;
+        }
+
+        .loading span {
+            color: #c8d6e0;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 200, 0.15);
+            border-radius: 50%;
+            border-top-color: #d4af37;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Communauté */
+        .community-card {
+            background: #ffffffdd;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-top: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .believers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .believer-pill {
+            background: #0f2b21;
+            color: #ecd99b;
+            border-radius: 60px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-floating {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #1f3e30;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.2s;
+        }
+
+        .btn-floating:hover {
+            background: #2b5e47;
+            transform: translateY(-3px);
+        }
+
+        .api-status {
+            font-size: 0.72rem;
+            margin-top: 8px;
+            color: #226644;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .hero-section h1 {
+                font-size: 2.4rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            color: #2c5a46;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="hero-section">
+            <div class="hero-badge"><i class="fas fa-bolt"></i> IA PREMIUM • Elkana AI • ULTRA-RAPIDE</div>
+            <h1><i class="fas fa-chart-line"></i> Cherchons l'argent</h1>
+            <div class="hero-tagline">Votre avenir financier décrypté par intelligence artificielle</div>
+            <p class="hero-sub">Signe astrologique, parcours, lieu de vie — l'IA génère une feuille de route
+                personnalisée pour transformer votre potentiel en revenus concrets.</p>
+        </div>
+
+        <div class="form-card">
+            <form id="iaForm">
+                <div class="form-grid">
+                    <div><label><i class="fas fa-user"></i> Nom</label><input type="text" id="nom"
+                            placeholder="Votre nom" required></div>
+                    <div><label><i class="fas fa-user-friends"></i> Prénom</label><input type="text" id="prenom"
+                            placeholder="Votre prénom" required></div>
+                    <div><label><i class="fas fa-calendar"></i> Âge</label><input type="number" id="age"
+                            placeholder="ex: 28" min="15" max="80" required></div>
+                    <div><label><i class="fas fa-map-pin"></i> Ville / Quartier</label><input type="text" id="quartier"
+                            placeholder="Bastos, Akwa, Bonamoussadi..." required></div>
+                    <div><label><i class="fas fa-graduation-cap"></i> Plus haut diplôme</label><input type="text"
+                            id="diplome" placeholder="BEPC, BAC+3, Master..." required></div>
+                    <div><label><i class="fas fa-venus-mars"></i> Sexe</label>
+                        <select id="sexe">
+                            <option value="masculin">Masculin</option>
+                            <option value="feminin">Féminin</option>
+                        </select>
+                    </div>
+                    <div><label><i class="fas fa-chart-simple"></i> Domaine préféré</label>
+                        <select id="domaine">
+                            <option value="informatique">💻 Tech / Digital</option>
+                            <option value="business">📈 Business / Commerce</option>
+                            <option value="sport">🏅 Sport / Coaching</option>
+                            <option value="art">🎨 Art / Créativité</option>
+                            <option value="agriculture">🌱 Agriculture / Agro</option>
+                            <option value="sante">🏥 Santé / Bien-être</option>
+                            <option value="education">📚 Éducation / Formation</option>
+                            <option value="transport">🚗 Transport / Logistique</option>
+                        </select>
+                    </div>
+                    <div><label><i class="fas fa-fire"></i> Niveau de motivation</label>
+                        <select id="motivation">
+                            <option value="faible">🌱 Faible — j'ai besoin d'un déclic</option>
+                            <option value="moyen">⚡ Moyen — je cherche ma voie</option>
+                            <option value="eleve">🚀 Très élevée — prêt à agir maintenant</option>
+                        </select>
+                    </div>
+                    <div><label><i class="fas fa-moon"></i> Signe astrologique</label>
+                        <select id="signe">
+                            <option value="Bélier">♈ Bélier (21 mars – 19 avr)</option>
+                            <option value="Taureau">♉ Taureau (20 avr – 20 mai)</option>
+                            <option value="Gémeaux">♊ Gémeaux (21 mai – 20 juin)</option>
+                            <option value="Cancer">♋ Cancer (21 juin – 22 juil)</option>
+                            <option value="Lion">♌ Lion (23 juil – 22 août)</option>
+                            <option value="Vierge">♍ Vierge (23 août – 22 sept)</option>
+                            <option value="Balance">♎ Balance (23 sept – 22 oct)</option>
+                            <option value="Scorpion">♏ Scorpion (23 oct – 21 nov)</option>
+                            <option value="Sagittaire">♐ Sagittaire (22 nov – 21 déc)</option>
+                            <option value="Capricorne">♑ Capricorne (22 déc – 19 janv)</option>
+                            <option value="Verseau">♒ Verseau (20 janv – 18 fév)</option>
+                            <option value="Poissons">♓ Poissons (19 fév – 20 mars)</option>
+                        </select>
+                    </div>
+                    <div><label><i class="fas fa-heart"></i> Statut</label>
+                        <select id="statut">
+                            <option value="célibataire">Célibataire</option>
+                            <option value="marié(e)">Marié(e) / En couple</option>
+                            <option value="parent">Parent (enfants à charge)</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <label><i class="fas fa-info-circle"></i> Situation actuelle <span class="opt">(facultatif mais
+                                important)</span></label>
+                        <textarea id="situation"
+                            placeholder="Ex: Je suis sans emploi depuis 6 mois, j'ai une petite boutique qui ne décolle pas, je viens de terminer mes études..."></textarea>
+                    </div>
+                    <div class="full-width">
+                        <label><i class="fas fa-lock"></i> Votre plus grand blocage <span
+                                class="opt">(facultatif)</span></label>
+                        <textarea id="blocage"
+                            placeholder="Ex: Pas de capital de départ, je ne sais pas par où commencer, peur d'échouer, pas de réseau..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" id="submitBtn">
+                    <i class="fas fa-robot"></i> RÉVÉLER MON POTENTIEL FINANCIER <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="api-status" id="apiStatusBadge">
+                    <i class="fas fa-bolt"></i> Propulsé par Elkana AI — analyse en quelques secondes
+                </div>
+            </form>
+        </div>
+
+        <div id="resultBox" class="result-card hidden">
+            <h3><i class="fas fa-brain"></i> 🔮 Votre Diagnostic Personnalisé</h3>
+            <div id="resultMessage"></div>
+        </div>
+
+        <div class="community-card">
+            <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;"><i class="fas fa-users"></i> ✨ Ils ont
+                découvert leur voie ✨</h3>
+            <p style="color:#444;font-size:0.9rem;margin-bottom:0.5rem;">Rejoignez ceux qui ont reçu leur feuille de
+                route financière</p>
+            <div id="communityList" class="believers-grid"></div>
+            <button id="refreshCommunity"
+                style="position:relative;bottom:auto;left:auto;margin-top:12px;background:#2d5a48;border:none;color:white;padding:10px 20px;border-radius:30px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;">
+                <i class="fas fa-sync-alt"></i> Actualiser
+            </button>
+            <p style="margin-top:1rem;font-size:0.85rem;color:#555;"><i class="fas fa-chart-line"></i> L'argent n'attend
+                personne 😎</p>
+        </div>
+
+        <footer>
+            <i class="fas fa-shield-alt"></i> Analyse confidentielle • Intelligence économique + Astrologie financière •
+            Powered by Elkana AI
+        </footer>
+    </div>
+
+    <button id="scrollTopBtn" class="btn-floating"><i class="fas fa-pen-alt"></i> Formulaire</button>
+
+    <script>
+        // ============================================
+        //  PARSER LA RÉPONSE IA EN SECTIONS VISUELLES
+        // ============================================
+        function extractTag(text, tag) {
+            var re = new RegExp("<" + tag + ">[\\s\\S]*?<\\/" + tag + ">", "i");
+            var m = text.match(re);
+            if (!m) return null;
+            return m[0].replace(new RegExp("<\\/?" + tag + ">", "gi"), "").trim();
+        }
+
+        function fmt(txt) {
+            if (!txt) return "";
+            return txt
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\*(.*?)\*/g, "<em>$1</em>")
+                .replace(/\n\n+/g, '</p><p style="margin-top:0.7rem;">')
+                .replace(/\n/g, "<br>");
+        }
+
+        function parseAndRender(text) {
+            var astro = extractTag(text, "ASTRO");
+            var profil = extractTag(text, "PROFIL");
+            var metiers = extractTag(text, "METIERS");
+            var plan = extractTag(text, "PLAN");
+            var citation = extractTag(text, "CITATION");
+
+            // Fallback brut si pas de balises
+            if (!astro && !profil && !metiers && !plan) {
+                return '<div class="ia-section"><div class="ia-section-body">' +
+                    text.replace(/\n/g, "<br>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") +
+                    "</div></div>";
+            }
+
+            var html = '<div class="ia-sections">';
+
+            if (astro) {
+                html += section("🔮 Profil Astral &amp; Énergie Financière", fmt(astro));
+            }
+            if (profil) {
+                html += section("📊 Analyse de Votre Profil Unique", fmt(profil));
+            }
+            if (metiers) {
+                html += section("💼 Pistes Métiers &amp; Business Recommandées", fmt(metiers));
+            }
+            if (plan) {
+                var lines = plan.split("\n");
+                var steps = [], introLines = [];
+                lines.forEach(function (line) {
+                    var m = line.trim().match(/^(\d+)[.)]\s+(.*)/);
+                    if (m) steps.push({ num: m[1], content: m[2] });
+                    else if (line.trim() && steps.length === 0) introLines.push(line.trim());
+                });
+                var planHtml = introLines.length > 0
+                    ? '<p style="margin-bottom:0.8rem;color:#c8d6e0;">' + fmt(introLines.join(" ")) + "</p>"
+                    : "";
+                if (steps.length > 0) {
+                    planHtml += '<div class="action-items">';
+                    steps.forEach(function (s) {
+                        planHtml += '<div class="action-item"><span class="step-num">' + s.num + "</span><span>" + fmt(s.content) + "</span></div>";
+                    });
+                    planHtml += "</div>";
+                } else {
+                    planHtml += fmt(plan);
+                }
+                html += section("🚀 Plan d'Action — 90 Jours", planHtml);
+            }
+            if (citation) {
+                var q = citation.replace(/[«»"""]/g, "").trim();
+                html += '<div class="quote-box">✨ « ' + q + ' » ✨</div>';
+            }
+
+            html += "</div>";
+            return html;
+        }
+
+        function section(title, body) {
+            return '<div class="ia-section"><div class="ia-section-title">' + title + '</div>' +
+                '<div class="ia-section-body">' + body + "</div></div>";
+        }
+
+        // ============================================
+        //  COMMUNAUTÉ
+        // ============================================
+        var communityMembers = [];
+
+        function loadCommunity() {
+            var stored = localStorage.getItem("argent_community_v3");
+            if (stored) {
+                communityMembers = JSON.parse(stored);
+            } else {
+                communityMembers = [
+                    { nom: "Potga II", prenom: "Elkana", domaine: "informatique", signe: "Lion" },
+                    { nom: "Djomou", prenom: "Mélanie", domaine: "business", signe: "Lion" },
+                    { nom: "Kamga", prenom: "Steve", domaine: "informatique", signe: "Verseau" },
+                    { nom: "Ngo", prenom: "Clarisse", domaine: "art", signe: "Balance" }
+                ];
+                saveCommunity();
+            }
+            renderCommunity();
+        }
+
+        function saveCommunity() {
+            localStorage.setItem("argent_community_v3", JSON.stringify(communityMembers.slice(0, 15)));
+        }
+
+        function addToCommunity(nom, prenom, domaine, signe) {
+            var exists = communityMembers.some(function (m) {
+                return m.nom.toLowerCase() === nom.toLowerCase() && m.prenom.toLowerCase() === prenom.toLowerCase();
+            });
+            if (!exists && nom && prenom) {
+                communityMembers.unshift({ nom: nom, prenom: prenom, domaine: domaine, signe: signe });
+                if (communityMembers.length > 20) communityMembers.pop();
+                saveCommunity();
+                renderCommunity();
+            }
+        }
+
+        function renderCommunity() {
+            var container = document.getElementById("communityList");
+            if (!container) return;
+            var icons = { informatique: "💻", business: "📊", sport: "⚽", art: "🎨", agriculture: "🌱", sante: "🏥", education: "📚", transport: "🚗" };
+            container.innerHTML = communityMembers.slice(0, 12).map(function (m) {
+                return '<div class="believer-pill"><i class="fas fa-star-of-life"></i> ' +
+                    m.prenom + " " + m.nom + " " + (icons[m.domaine] || "💼") + " (" + m.signe + ")</div>";
+            }).join("");
+        }
+
+        // ============================================
+        //  FORMULAIRE — APPEL BACKEND /api/analyse
+        // ============================================
+        var form = document.getElementById("iaForm");
+        var resultBox = document.getElementById("resultBox");
+        var resultMsg = document.getElementById("resultMessage");
+        var statusBadge = document.getElementById("apiStatusBadge");
+        var submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            var u = {
+                nom: document.getElementById("nom").value.trim(),
+                prenom: document.getElementById("prenom").value.trim(),
+                age: document.getElementById("age").value,
+                quartier: document.getElementById("quartier").value.trim(),
+                diplome: document.getElementById("diplome").value.trim(),
+                sexe: document.getElementById("sexe").value,
+                domaine: document.getElementById("domaine").value,
+                motivation: document.getElementById("motivation").value,
+                signe: document.getElementById("signe").value,
+                statut: document.getElementById("statut").value,
+                situation: document.getElementById("situation").value.trim(),
+                blocage: document.getElementById("blocage").value.trim()
+            };
+
+            if (!u.nom || !u.prenom || !u.age || !u.quartier || !u.diplome) {
+                alert("❌ Veuillez remplir tous les champs obligatoires");
+                return;
+            }
+
+            // UI — chargement
+            submitBtn.disabled = true;
+            resultBox.classList.remove("hidden");
+            resultMsg.innerHTML = '<div class="loading"><div class="spinner"></div>' +
+                '<span>🧠 <strong>' + u.prenom + '</strong>, l\'IA analyse votre profil unique...<br>' +
+                'Elkana AI en action...</span></div>';
+            statusBadge.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Analyse IA en cours...';
+            resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            try {
+                var resp = await fetch("/api/analyse", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(u)
+                });
+
+                if (!resp.ok) {
+                    var errData = await resp.json().catch(function () { return { error: "Erreur serveur" }; });
+                    throw new Error(errData.error || "Erreur " + resp.status);
+                }
+
+                var data = await resp.json();
+                resultMsg.innerHTML = parseAndRender(data.result);
+                statusBadge.innerHTML = '<i class="fas fa-check-circle" style="color:#2ecc71;"></i> Analyse générée par Elkana AI ✅';
+                addToCommunity(u.nom, u.prenom, u.domaine, u.signe);
+
+            } catch (err) {
+                console.error(err);
+                resultMsg.innerHTML = '<div class="ia-section"><div class="ia-section-body" style="color:#e74c3c;">' +
+                    '❌ <strong>Erreur :</strong> ' + (err.message || "Problème de connexion au serveur.") +
+                    '<br><br>Vérifiez que le serveur est bien démarré (<code>node server.js</code>) et que la clé GROQ est dans le fichier <code>.env</code>.</div></div>';
+                statusBadge.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#e74c3c;"></i> Erreur — voir détails ci-dessous';
+            } finally {
+                submitBtn.disabled = false;
+                resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+
+        document.getElementById("scrollTopBtn").addEventListener("click", function () {
+            document.querySelector(".form-card").scrollIntoView({ behavior: "smooth" });
+        });
+        document.getElementById("refreshCommunity").addEventListener("click", renderCommunity);
+
+        loadCommunity();
+    </script>
+</body>
+
+</html>
